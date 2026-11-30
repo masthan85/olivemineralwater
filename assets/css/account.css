@@ -221,6 +221,43 @@
   font-weight: 600;
 }
 
+/* Lost password and set-a-new-password forms: one centred card, like the
+   sign-in cards, with the field and button the same width. */
+.olive-auth form.lost_reset_password {
+  box-sizing: border-box;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  padding: clamp(22px, 4vw, 34px) !important;
+  border: 1px solid var(--olive-border) !important;
+  border-top: 4px solid var(--olive-green) !important;
+  border-radius: 14px;
+  background: var(--olive-surface) !important;
+  box-shadow: 0 10px 30px rgba(18, 29, 26, 0.06);
+}
+.olive-auth form.lost_reset_password > p:first-child {
+  margin: 0 0 18px;
+  color: var(--olive-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.olive-auth form.lost_reset_password .form-row {
+  float: none;
+  width: auto;
+  margin: 0 0 16px;
+}
+.olive-auth form.lost_reset_password .form-row:last-of-type {
+  margin-bottom: 0;
+}
+.olive-auth form.lost_reset_password .clear {
+  display: none;
+}
+.woocommerce-lost-password .olive-auth .woocommerce-message,
+.woocommerce-lost-password .olive-auth .wc-block-components-notice-banner {
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+
 /* ------------------------------------------------------------------
    Signed-in account: a profile and menu card beside a content card.
    WooCommerce markup: .woocommerce > nav.woocommerce-MyAccount-navigation
@@ -646,6 +683,36 @@
 }
 @media (min-width: 700px) {
   .olive-auth .woocommerce-Addresses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* View order: the order's addresses as cards, like the Addresses page */
+.olive-auth .woocommerce-customer-details .woocommerce-columns--addresses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 8px;
+}
+.olive-auth .woocommerce-customer-details .woocommerce-columns--addresses::before,
+.olive-auth .woocommerce-customer-details .woocommerce-columns--addresses::after {
+  content: none;
+}
+.olive-auth .woocommerce-customer-details .woocommerce-column {
+  float: none;
+  width: auto;
+}
+.olive-auth .woocommerce-customer-details address {
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid var(--olive-border) !important;
+  border-radius: 12px;
+  background: #fff;
+  font-style: normal;
+  line-height: 1.6;
+}
+@media (min-width: 700px) {
+  .olive-auth .woocommerce-customer-details .woocommerce-columns--addresses {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

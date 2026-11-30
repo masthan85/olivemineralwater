@@ -15,6 +15,14 @@
   --olive-field-border: #aaa28b;
 }
 
+/* The imported theme sets WordPress's content and wide sizes to 360px, which
+   squeezed the Shop, Basket, Checkout and product pages into a 360px column
+   (the shop's product card was about 35px wide). Use the site's 1120px. */
+body.woocommerce-page {
+  --wp--style--global--content-size: 1120px;
+  --wp--style--global--wide-size: 1120px;
+}
+
 /* Page gutter. The shop uses <main>, product pages nest it in a .woocommerce wrapper; basket, checkout and account pages are
    ordinary pages whose content sits in .entry-content. Only the outer wrapper gets the gutter. */
 .woocommerce-page .wp-site-blocks > main,
