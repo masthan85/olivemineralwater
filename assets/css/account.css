@@ -533,6 +533,71 @@
   order: 2;
 }
 
+/* Block-theme notices: "No order has been made yet. Browse products" */
+.olive-auth .woocommerce-MyAccount-content .wc-block-components-notice-banner,
+.olive-auth .woocommerce-notices-wrapper .wc-block-components-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--olive-border);
+  border-left: 4px solid var(--olive-gold);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--olive-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+/* WooCommerce gives the icon a blue disc; use a plain icon in the brand colour. */
+.olive-auth .wc-block-components-notice-banner > svg {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: transparent !important;
+  fill: var(--olive-gold);
+}
+.olive-auth .wc-block-components-notice-banner.is-error {
+  border-left-color: #a3341f;
+}
+.olive-auth .wc-block-components-notice-banner.is-error > svg {
+  fill: #a3341f;
+}
+.olive-auth .wc-block-components-notice-banner.is-success {
+  border-left-color: var(--olive-green);
+}
+.olive-auth .wc-block-components-notice-banner.is-success > svg {
+  fill: var(--olive-green);
+}
+.olive-auth .wc-block-components-notice-banner__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* WooCommerce turns the notice's button into a faded underlined link. */
+.olive-auth .wc-block-components-notice-banner > .wc-block-components-notice-banner__content .button.wc-forward {
+  order: 2;
+  float: none;
+  margin: 0;
+  padding: 10px 22px !important;
+  border: 1px solid var(--olive-green);
+  border-radius: 100px;
+  background: var(--olive-green) !important;
+  color: #fff !important;
+  opacity: 1;
+  text-decoration: none;
+}
+.olive-auth .wc-block-components-notice-banner > .wc-block-components-notice-banner__content .button.wc-forward:hover {
+  background: #255941 !important;
+}
+
 /* Addresses */
 .olive-auth .woocommerce-Addresses {
   display: grid;
@@ -586,6 +651,30 @@
 }
 
 /* Account details and address forms */
+.olive-auth .woocommerce-MyAccount-content .password-input {
+  display: block;
+  position: relative;
+}
+.olive-auth .woocommerce-MyAccount-content .password-input input {
+  padding-right: 48px;
+}
+.olive-auth .woocommerce-MyAccount-content .show-password-input {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  cursor: pointer;
+}
+.olive-auth .woocommerce-MyAccount-content .show-password-input:hover {
+  background-color: #f1efe4;
+}
 .olive-auth .woocommerce-MyAccount-content form .form-row {
   float: none;
   width: auto;

@@ -125,6 +125,14 @@ function olive_site_account_dashboard_links(): void {
 add_action( 'woocommerce_account_dashboard', 'olive_site_account_dashboard_links' );
 
 /**
+ * "Browse products" and "Return to shop" go to the Products page.
+ *
+ * The products are drafts until the client publishes them, so WooCommerce's
+ * own Shop page is empty. The Products page shows every bottle.
+ */
+add_filter( 'woocommerce_return_to_shop_redirect', static fn(): string => home_url( '/products/' ) );
+
+/**
  * Where an old or duplicate address should send the visitor, or null to leave it alone.
  *
  * Covers the .html addresses of the previous site and the duplicate pages the
