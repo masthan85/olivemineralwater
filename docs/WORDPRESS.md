@@ -27,7 +27,7 @@ The plugin is this repository (`olive-site.php` and `assets/`). It deploys autom
 | `[olive_social_login]` shortcode: shows Nextend Social Login's buttons once a provider is set up, and nothing before that | `olive-site.php` |
 | Redirects for the old `.html` addresses and the import's duplicate pages | `olive-site.php`, listed in the README |
 | The installable app: manifest, icons, service worker, offline page and `/.well-known/assetlinks.json` | `assets/pwa/`, see [APP.md](APP.md) |
-| Link-preview tags (title, address and the bottle photo) for WhatsApp, Facebook, LinkedIn and X | `olive-site.php`, skipped if Jetpack prints its own |
+| Link-preview tags (title, address and the bottle photo) for WhatsApp, Facebook, LinkedIn and X. Jetpack prints these tags on the live site; the plugin swaps Jetpack's logo or site-icon fallback for the bottle photo (media item 195, `OLIVE_SITE_PREVIEW_IMAGE_ID`) and leaves a page's own photo alone. | `olive-site.php` |
 | Order page requests become WooCommerce orders (see below) | `includes/order-requests.php` |
 | Order and Trade Enquiry form emails go to `service@olivemineralwater.co.uk` instead of the page author's personal address. A recipient set in the form's own settings still wins. | `includes/form-emails.php` |
 
@@ -70,7 +70,8 @@ Every request sent from the Order page also becomes an order in **WooCommerce �
 
 What the order holds:
 
-- The customer's name, email, phone, delivery address and postcode (country GB). If a customer account has that email, the order is linked to the account and appears under the customer's My Account.
+- The customer's name, email, phone, delivery address and postcode (country GB). If the customer was signed in to their account when they sent the form, and its email matches, the order is linked to the account and appears under their My Account. A typed email alone never links an order, so nobody can put an order into someone else's account (since plugin 1.2.7).
+- At most 5 orders an hour are made from one email address. Further requests from that address are still saved under Jetpack → Forms and emailed as usual; they just don't become orders.
 - Their "What would you like?" text as the customer note.
 - Bottle lines where the request is clear, for example "12 × Classic Olive Green (750ml)". A line is added only when the quantity, label and size all match one shop product. Anything else, for example a 330ml size that has no product yet, stays in the note for staff to add.
 - An order note giving the Jetpack entry number. The entry is also tagged with the order number, so either one leads to the other.

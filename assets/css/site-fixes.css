@@ -111,3 +111,11 @@ figure.about-photo { margin-block: 0; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Skip link. The theme prints its own "Skip to content" link for keyboard and
+   screen-reader users. The site import added a second one to the page content
+   and header, so screen readers announced it twice. Hide the import's copy;
+   the theme's link stays. */
+p.blocks-engine-positioned-fragment-link-carrier:has(> a.skip[href="#main"]) {
+  display: none !important;
+}
