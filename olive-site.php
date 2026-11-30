@@ -3,7 +3,7 @@
  * Plugin Name:       OLIVE Site
  * Plugin URI:        https://github.com/masthan85/olivemineralwater
  * Description:       Layout fixes and redirects for the OLIVE Pure Mineral Water website.
- * Version:           1.2.7
+ * Version:           1.2.8
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            OLIVE Pure Mineral Water
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const OLIVE_SITE_VERSION = '1.2.7';
+const OLIVE_SITE_VERSION = '1.2.8';
 
 /**
  * Media item used for link previews when a page has no photo of its own: the
@@ -86,6 +86,51 @@ function olive_site_account_wording( string $translation, string $text ): string
 	return $words[ $text ] ?? $translation;
 }
 add_filter( 'gettext_woocommerce', 'olive_site_account_wording', 20, 2 );
+
+/**
+ * Signed-in account menu: no Downloads tab, as nothing on sale is a download.
+ *
+ * @param array<string, string> $items Menu items, keyed by endpoint.
+ * @return array<string, string>
+ */
+function olive_site_account_menu( array $items ): array {
+	unset( $items['downloads'] );
+	return $items;
+}
+add_filter( 'woocommerce_account_menu_items', 'olive_site_account_menu', 20 );
+
+/**
+ * Quick links under the greeting on the My Account dashboard. Styled in account.css.
+ */
+function olive_site_account_dashboard_links(): void {
+	$links = array(
+		array( 'orders', wc_get_account_endpoint_url( 'orders' ), 'Your orders', 'See what you have ordered and where it is.' ),
+		array( 'addresses', wc_get_account_endpoint_url( 'edit-address' ), 'Delivery address', 'Keep your delivery and billing details up to date.' ),
+		array( 'details', wc_get_account_endpoint_url( 'edit-account' ), 'Account details', 'Change your name, email address or password.' ),
+		array( 'order', home_url( '/order/' ), 'Place an order', 'Tell us what you need and when to deliver it.' ),
+	);
+
+	echo '<ul class="olive-account-links">';
+	foreach ( $links as list( $key, $url, $title, $text ) ) {
+		printf(
+			'<li class="olive-account-links__%1$s"><a href="%2$s"><strong>%3$s</strong><span>%4$s</span></a></li>',
+			esc_attr( $key ),
+			esc_url( $url ),
+			esc_html( $title ),
+			esc_html( $text )
+		);
+	}
+	echo '</ul>';
+}
+add_action( 'woocommerce_account_dashboard', 'olive_site_account_dashboard_links' );
+
+/**
+ * "Browse products" and "Return to shop" go to the Products page.
+ *
+ * The products are drafts until the client publishes them, so WooCommerce's
+ * own Shop page is empty. The Products page shows every bottle.
+ */
+add_filter( 'woocommerce_return_to_shop_redirect', static fn(): string => home_url( '/products/' ) );
 
 /**
  * Where an old or duplicate address should send the visitor, or null to leave it alone.

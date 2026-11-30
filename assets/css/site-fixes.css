@@ -119,3 +119,16 @@ figure.about-photo { margin-block: 0; }
 p.blocks-engine-positioned-fragment-link-carrier:has(> a.skip[href="#main"]) {
   display: none !important;
 }
+
+/* Order, Trade Enquiry and Track Order forms (Jetpack). The fields sit two to
+   a row; Delivery address was left half width on a row of its own, so it now
+   spans the row. On phones every field takes the full width, as two columns
+   left each field too narrow to read what was typed. */
+form .wp-block-group:has(> [class*="grunion-field-"] input[name$="-deliveryaddress"]) {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  form :has(> .wp-block-group > [class*="grunion-field-"][class*="-wrap"]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

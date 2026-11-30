@@ -15,6 +15,14 @@
   --olive-field-border: #aaa28b;
 }
 
+/* The imported theme sets WordPress's content and wide sizes to 360px, which
+   squeezed the Shop, Basket, Checkout and product pages into a 360px column
+   (the shop's product card was about 35px wide). Use the site's 1120px. */
+body.woocommerce-page {
+  --wp--style--global--content-size: 1120px;
+  --wp--style--global--wide-size: 1120px;
+}
+
 /* Page gutter. The shop uses <main>, product pages nest it in a .woocommerce wrapper; basket, checkout and account pages are
    ordinary pages whose content sits in .entry-content. Only the outer wrapper gets the gutter. */
 .woocommerce-page .wp-site-blocks > main,
@@ -161,18 +169,7 @@
   background: var(--olive-surface);
 }
 .woocommerce-account :is(main, .entry-content) .woocommerce-form-login__submit { width: 100%; margin-top: 12px; }
-.woocommerce-account :is(main, .entry-content) .woocommerce-MyAccount-navigation ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
-.woocommerce-account :is(main, .entry-content) .woocommerce-MyAccount-navigation a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--olive-border);
-  border-radius: 100px;
-  color: var(--olive-ink);
-  text-decoration: none;
-}
-.woocommerce-account :is(main, .entry-content) .woocommerce-MyAccount-navigation .is-active a { background: var(--olive-green); border-color: var(--olive-green); color: #fff; }
+/* The signed-in account menu and content are styled in account.css. */
 
 /* Phones: keep the main product button within reach of the thumb */
 @media (max-width: 599px) {
