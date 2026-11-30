@@ -27,7 +27,7 @@ The plugin is this repository (`olive-site.php` and `assets/`). It deploys autom
 | `[olive_social_login]` shortcode: shows Nextend Social Login's buttons once a provider is set up, and nothing before that | `olive-site.php` |
 | Redirects for the old `.html` addresses and the import's duplicate pages | `olive-site.php`, listed in the README |
 | The installable app: manifest, icons, service worker, offline page and `/.well-known/assetlinks.json` | `assets/pwa/`, see [APP.md](APP.md) |
-| Link-preview tags (title, address and the bottle photo) for WhatsApp, Facebook, LinkedIn and X | `olive-site.php`, skipped if Jetpack prints its own |
+| Link-preview tags (title, address and the bottle photo) for WhatsApp, Facebook, LinkedIn and X. Jetpack prints these tags on the live site; the plugin swaps Jetpack's logo or site-icon fallback for the bottle photo (media item 195, `OLIVE_SITE_PREVIEW_IMAGE_ID`) and leaves a page's own photo alone. | `olive-site.php` |
 | Order page requests become WooCommerce orders (see below) | `includes/order-requests.php` |
 | Order and Trade Enquiry form emails go to `service@olivemineralwater.co.uk` instead of the page author's personal address. A recipient set in the form's own settings still wins. | `includes/form-emails.php` |
 

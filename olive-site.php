@@ -3,7 +3,7 @@
  * Plugin Name:       OLIVE Site
  * Plugin URI:        https://github.com/masthan85/olivemineralwater
  * Description:       Layout fixes and redirects for the OLIVE Pure Mineral Water website.
- * Version:           1.2.5
+ * Version:           1.2.6
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            OLIVE Pure Mineral Water
@@ -15,7 +15,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const OLIVE_SITE_VERSION = '1.2.5';
+const OLIVE_SITE_VERSION = '1.2.6';
+
+/**
+ * Media item used for link previews when a page has no photo of its own: the
+ * 750ml and 330ml Emerald Green bottles (olive-emerald-green-750ml-330ml-hd2.jpg).
+ * Change it here if that photo is replaced in the media library.
+ */
+const OLIVE_SITE_PREVIEW_IMAGE_ID = 195;
 require_once __DIR__ . '/includes/order-requests.php';
 require_once __DIR__ . '/includes/form-emails.php';
 
@@ -58,22 +65,27 @@ add_filter( 'pre_option_woocommerce_registration_generate_password', fn() => 'ye
 
 /**
  * Plainer wording on the My Account sign-in and register forms.
+ *
+ * Matches WooCommerce's source strings (what the templates pass to __()), not
+ * the words shown on screen, so a translation or a capitalised heading in the
+ * theme does not stop it matching. Hooked to gettext_woocommerce, which runs
+ * only for WooCommerce's own strings rather than for every string on the page.
  */
-function olive_site_account_wording( string $translation, string $text, string $domain ): string {
-	if ( 'woocommerce' !== $domain || ! function_exists( 'is_account_page' ) || ! is_account_page() || is_user_logged_in() ) {
+function olive_site_account_wording( string $translation, string $text ): string {
+	if ( ! function_exists( 'is_account_page' ) || ! is_account_page() || is_user_logged_in() ) {
 		return $translation;
 	}
 
 	$words = array(
-		'Login'                  => 'Sign in',
-		'Log in'                 => 'Sign in',
-		'Register'               => 'Create an account',
+		'Login'                     => 'Sign in',
+		'Log in'                    => 'Sign in',
+		'Register'                  => 'Create an account',
 		'Username or email address' => 'Email address',
 	);
 
 	return $words[ $text ] ?? $translation;
 }
-add_filter( 'gettext', 'olive_site_account_wording', 20, 3 );
+add_filter( 'gettext_woocommerce', 'olive_site_account_wording', 20, 2 );
 
 /**
  * Where an old or duplicate address should send the visitor, or null to leave it alone.
@@ -122,6 +134,8 @@ function olive_site_redirect_target( string $path ): ?string {
 		return $old_pages[ $path ];
 	}
 
+	// The previous site's staff operations pages (ops-orders.html and so on).
+	// Nothing on the WordPress site uses this prefix.
 	if ( preg_match( '/^ops-[a-z-]+\.html$/', $path ) ) {
 		return '/login/';
 	}
@@ -180,6 +194,10 @@ add_shortcode( 'olive_social_login', 'olive_site_social_login_shortcode' );
  *   this site. assets/pwa/assetlinks.json holds the app's signing fingerprint.
  */
 function olive_site_serve_app_files(): void {
+	if ( is_admin() ) {
+		return;
+	}
+
 	$dir = plugin_dir_path( __FILE__ ) . 'assets/pwa/';
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only public files.
 	$query = $_GET;
@@ -199,6 +217,10 @@ function olive_site_serve_app_files(): void {
 	}
 
 	list( $file, $type, $extra ) = $files;
+	if ( ! is_readable( $dir . $file ) ) {
+		return; // Let WordPress answer (a 404) rather than send an empty 200.
+	}
+
 	status_header( 200 );
 	header( 'Content-Type: ' . $type );
 	header( 'Cache-Control: no-cache' );
@@ -257,9 +279,12 @@ function olive_site_link_preview_tags(): void {
 		return;
 	}
 
-	$image = home_url( '/wp-content/uploads/2026/11/olive-emerald-green-750ml-330ml-hd2.jpg' );
+	$image = '';
 	if ( is_singular() && has_post_thumbnail() ) {
 		$image = (string) get_the_post_thumbnail_url( null, 'large' );
+	}
+	if ( '' === $image ) {
+		$image = olive_site_preview_image()['url'];
 	}
 
 	$url  = is_singular() ? (string) get_permalink() : home_url( '/' );
@@ -278,3 +303,63 @@ function olive_site_link_preview_tags(): void {
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }
 add_action( 'wp_head', 'olive_site_link_preview_tags', 5 );
+
+/**
+ * The bottle photo for link previews, from the media library.
+ *
+ * Falls back to the photo's known address if the media item is missing, so a
+ * preview never goes out without an image.
+ *
+ * @return array{url: string, width: int, height: int}
+ */
+function olive_site_preview_image(): array {
+	$src = wp_get_attachment_image_src( OLIVE_SITE_PREVIEW_IMAGE_ID, 'large' );
+	if ( is_array( $src ) && ! empty( $src[0] ) ) {
+		return array(
+			'url'    => (string) $src[0],
+			'width'  => (int) $src[1],
+			'height' => (int) $src[2],
+		);
+	}
+
+	return array(
+		'url'    => home_url( '/wp-content/uploads/2026/11/olive-emerald-green-750ml-330ml-hd2.jpg' ),
+		'width'  => 1024,
+		'height' => 948,
+	);
+}
+
+/**
+ * Link previews when Jetpack prints the Open Graph tags (as it does on the live site).
+ *
+ * Jetpack uses a page's featured image, or else the first image it finds. On the
+ * Home page that is the logo in the header, and on pages without a photo it is
+ * the site icon, so a shared link showed the logo rather than a bottle. Those
+ * fallbacks are swapped for the bottle photo; a real photo is left alone.
+ *
+ * @param array<string, mixed> $tags Open Graph and Twitter tags from Jetpack.
+ * @return array<string, mixed>
+ */
+function olive_site_jetpack_preview_image( array $tags ): array {
+	$current  = isset( $tags['og:image'] ) ? (string) ( is_array( $tags['og:image'] ) ? reset( $tags['og:image'] ) : $tags['og:image'] ) : '';
+	$fallback = '' === $current
+		|| str_contains( $current, '/olive-logo' )
+		|| str_contains( $current, '/olive-site-icon' )
+		|| str_contains( $current, '/cropped-olive-logo' )
+		|| str_contains( $current, 'blank.jpg' );
+
+	if ( ! $fallback ) {
+		return $tags;
+	}
+
+	$image                    = olive_site_preview_image();
+	$tags['og:image']          = $image['url'];
+	$tags['og:image:width']    = $image['width'];
+	$tags['og:image:height']   = $image['height'];
+	$tags['og:image:alt']      = 'OLIVE 750ml and 330ml glass bottles beside a mountain lake';
+	$tags['twitter:image']     = $image['url'];
+	$tags['twitter:image:alt'] = $tags['og:image:alt'];
+
+	return $tags;
+}
+add_filter( 'jetpack_open_graph_tags', 'olive_site_jetpack_preview_image', 20 );

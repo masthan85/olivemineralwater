@@ -13,6 +13,7 @@ const redirects = [
   ['/order-query-1/', '/order/'],
   ['/products.html', '/products/'],
   ['/operations.html', '/login/'],
+  ['/ops-orders.html', '/login/'],
 ];
 
 for (const [from, to] of redirects) {
@@ -56,4 +57,21 @@ test('service worker registers in the browser', async ({ page }) => {
     return new URL(reg.scope).pathname;
   });
   expect(scope).toBe('/');
+});
+
+test('link previews show a bottle photo, not the logo or site icon', async ({ page }) => {
+  for (const path of ['/', '/about/', '/my-account/']) {
+    await page.goto(path);
+    const image = await page.locator('meta[property="og:image"]').first().getAttribute('content');
+    expect(image, path).toMatch(/\.(jpe?g|png|webp)/);
+    expect(image, path).not.toMatch(/olive-logo|olive-site-icon/);
+  }
+});
+
+test('only one skip link is offered', async ({ page }) => {
+  await page.goto('/');
+  const visible = await page.locator('a', { hasText: /skip to content/i }).evaluateAll(
+    (links) => links.filter((a) => getComputedStyle(a.closest('p') || a).display !== 'none').length,
+  );
+  expect(visible).toBe(1);
 });
