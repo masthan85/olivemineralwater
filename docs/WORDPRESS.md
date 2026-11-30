@@ -50,7 +50,7 @@ The bottle photos are edited copies of the client's originals. See [photo-edits/
 | Order (21) | A Jetpack form. Each request is kept under **Jetpack → Forms** and emailed to `service@olivemineralwater.co.uk` (since plugin 1.2.1). Since plugin 1.2.0 it also becomes a WooCommerce order (see "Order requests" below). The page shows `service@olivemineralwater.co.uk` as the contact address. |
 | Trade Enquiry (28) | A Jetpack form. Requests are kept under **Jetpack → Forms** and emailed to `service@olivemineralwater.co.uk`. |
 | Track Order (27) | A Jetpack form asking for the order reference, postcode and email. The team replies by email; there is no automatic lookup. |
-| My Account (64, `/my-account/`) | WooCommerce's account page with Sign in and Create an account side by side. The old `/account/` page redirects here. |
+| My Account (64, `/my-account/`) | WooCommerce's account page with Sign in and Create an account side by side. Signed in, it shows a profile and menu card (photo from the Gravatar Enhanced plugin, then Dashboard, Orders, Addresses, Account details and Log out) beside a content card; the dashboard adds quick links to orders, addresses, account details and the Order page. There is no Downloads tab. Styled in `assets/css/account.css`. The old `/account/` page redirects here. |
 | Staff sign-in (20, `/login/`) | A single card with the WordPress sign-in form. Staff sign in with their WordPress.com account and go to wp-admin. |
 | Shop (61), Basket (62), Checkout (63) | Created by WooCommerce. Empty until products are published. |
 | `order-query-1` to `-4`, `account-query-1`, `account` (17) | Left over from the import. The plugin redirects them; they can be moved to the bin. |

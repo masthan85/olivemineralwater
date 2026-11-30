@@ -161,18 +161,7 @@
   background: var(--olive-surface);
 }
 .woocommerce-account :is(main, .entry-content) .woocommerce-form-login__submit { width: 100%; margin-top: 12px; }
-.woocommerce-account :is(main, .entry-content) .woocommerce-MyAccount-navigation ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
-.woocommerce-account :is(main, .entry-content) .woocommerce-MyAccount-navigation a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--olive-border);
-  border-radius: 100px;
-  color: var(--olive-ink);
-  text-decoration: none;
-}
-.woocommerce-account :is(main, .entry-content) .woocommerce-MyAccount-navigation .is-active a { background: var(--olive-green); border-color: var(--olive-green); color: #fff; }
+/* The signed-in account menu and content are styled in account.css. */
 
 /* Phones: keep the main product button within reach of the thumb */
 @media (max-width: 599px) {
