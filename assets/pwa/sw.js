@@ -23,5 +23,15 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode !== 'navigate' || event.request.method !== 'GET') {
     return;
   }
-  event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)));
+  event.respondWith(
+    fetch(event.request).catch(() =>
+      caches.match(OFFLINE_URL).then((page) =>
+        // If the offline page was never stored, still answer rather than fail.
+        page || new Response('You are offline. Check your connection and try again.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        })
+      )
+    )
+  );
 });

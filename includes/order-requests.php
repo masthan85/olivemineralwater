@@ -24,6 +24,13 @@ const OLIVE_ORDER_FORM_PAGE = 21;
 const OLIVE_ORDER_CREATED_VIA = 'olive-order-form';
 
 /**
+ * At most this many orders are made from one email address in an hour. Further
+ * requests are still saved and emailed by Jetpack; they just don't become orders,
+ * so a flood of form posts can't fill WooCommerce → Orders.
+ */
+const OLIVE_ORDER_HOURLY_LIMIT = 5;
+
+/**
  * Creates the order after Jetpack has saved the form entry.
  *
  * @param int   $feedback_id Jetpack's entry ID.
@@ -47,6 +54,14 @@ function olive_site_order_from_request( $feedback_id, $fields, $is_spam ): void 
 		if ( ! is_email( $email ) ) {
 			return;
 		}
+
+		$throttle = 'olive_order_' . md5( strtolower( $email ) );
+		$recent   = (int) get_transient( $throttle );
+		if ( $recent >= OLIVE_ORDER_HOURLY_LIMIT ) {
+			error_log( 'OLIVE Site: no order made from form entry ' . (int) $feedback_id . ', hourly limit reached for that email address.' );
+			return;
+		}
+		set_transient( $throttle, $recent + 1, HOUR_IN_SECONDS );
 
 		$order = wc_create_order( array( 'created_via' => OLIVE_ORDER_CREATED_VIA ) );
 		if ( is_wp_error( $order ) ) {
@@ -73,8 +88,12 @@ function olive_site_order_from_request( $feedback_id, $fields, $is_spam ): void 
 		$order->set_shipping_country( 'GB' );
 		$order->set_customer_note( $wanted );
 
-		$customer = get_user_by( 'email', $email );
-		if ( $customer ) {
+		// Link the order to an account only when the person signed in to that
+		// account sent the form. Matching on the typed email alone would let
+		// anyone put an order, with their own address and phone number, into
+		// someone else's My Account.
+		$customer = wp_get_current_user();
+		if ( $customer->exists() && 0 === strcasecmp( $customer->user_email, $email ) ) {
 			$order->set_customer_id( $customer->ID );
 		}
 
@@ -109,12 +128,17 @@ add_action( 'grunion_after_feedback_post_inserted', 'olive_site_order_from_reque
  * The page a form entry came from.
  */
 function olive_site_request_page( int $feedback_id ): int {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Jetpack has already checked the submission.
-	if ( isset( $_POST['contact-form-id'] ) ) {
-		return (int) sanitize_text_field( wp_unslash( $_POST['contact-form-id'] ) );
-	}
+	// What Jetpack stored with the entry comes first; the posted form ID is only
+	// a fallback, because it is whatever the browser sent.
 	$source = (int) get_post_meta( $feedback_id, '_feedback_source_post_id', true );
-	return $source ? $source : (int) wp_get_post_parent_id( $feedback_id );
+	if ( ! $source ) {
+		$source = (int) wp_get_post_parent_id( $feedback_id );
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Jetpack has already checked the submission.
+	if ( ! $source && isset( $_POST['contact-form-id'] ) ) {
+		$source = (int) sanitize_text_field( wp_unslash( $_POST['contact-form-id'] ) );
+	}
+	return $source;
 }
 
 /**

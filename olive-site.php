@@ -3,7 +3,7 @@
  * Plugin Name:       OLIVE Site
  * Plugin URI:        https://github.com/masthan85/olivemineralwater
  * Description:       Layout fixes and redirects for the OLIVE Pure Mineral Water website.
- * Version:           1.2.6
+ * Version:           1.2.7
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            OLIVE Pure Mineral Water
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const OLIVE_SITE_VERSION = '1.2.6';
+const OLIVE_SITE_VERSION = '1.2.7';
 
 /**
  * Media item used for link previews when a page has no photo of its own: the
@@ -332,6 +332,9 @@ function olive_site_preview_image(): array {
 /**
  * Link previews when Jetpack prints the Open Graph tags (as it does on the live site).
  *
+ * Jetpack titles a page with its own name only ("My Account"), so a shared link
+ * did not say whose site it was. The site name is added when it is missing.
+ *
  * Jetpack uses a page's featured image, or else the first image it finds. On the
  * Home page that is the logo in the header, and on pages without a photo it is
  * the site icon, so a shared link showed the logo rather than a bottle. Those
@@ -341,6 +344,11 @@ function olive_site_preview_image(): array {
  * @return array<string, mixed>
  */
 function olive_site_jetpack_preview_image( array $tags ): array {
+	$site = (string) get_bloginfo( 'name' );
+	if ( isset( $tags['og:title'] ) && '' !== $site && false === stripos( (string) $tags['og:title'], 'OLIVE' ) ) {
+		$tags['og:title'] = $tags['og:title'] . ' | ' . $site;
+	}
+
 	$current  = isset( $tags['og:image'] ) ? (string) ( is_array( $tags['og:image'] ) ? reset( $tags['og:image'] ) : $tags['og:image'] ) : '';
 	$fallback = '' === $current
 		|| str_contains( $current, '/olive-logo' )

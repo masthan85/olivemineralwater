@@ -15,15 +15,13 @@
 
 name: Fortify AST Scan
 
-# Customize trigger events based on your DevSecOps process and/or policy
+# OLIVE: this is GitHub's unedited Fortify starter. No Fortify account or
+# secrets (FOD_* or SSC_*) are set up for this repository, so every run failed
+# and marked each push and pull request red. It now runs only when started by
+# hand from the Actions tab. Once a Fortify account exists, add its secrets,
+# delete the section for the Fortify product not used (on Demand or Hosted),
+# and add the push and pull_request triggers back.
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [ "main" ]
-  schedule:
-    - cron: '40 9 * * 5'
   workflow_dispatch:
 
 jobs:

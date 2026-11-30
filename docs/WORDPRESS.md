@@ -70,7 +70,8 @@ Every request sent from the Order page also becomes an order in **WooCommerce �
 
 What the order holds:
 
-- The customer's name, email, phone, delivery address and postcode (country GB). If a customer account has that email, the order is linked to the account and appears under the customer's My Account.
+- The customer's name, email, phone, delivery address and postcode (country GB). If the customer was signed in to their account when they sent the form, and its email matches, the order is linked to the account and appears under their My Account. A typed email alone never links an order, so nobody can put an order into someone else's account (since plugin 1.2.7).
+- At most 5 orders an hour are made from one email address. Further requests from that address are still saved under Jetpack → Forms and emailed as usual; they just don't become orders.
 - Their "What would you like?" text as the customer note.
 - Bottle lines where the request is clear, for example "12 × Classic Olive Green (750ml)". A line is added only when the quantity, label and size all match one shop product. Anything else, for example a 330ml size that has no product yet, stays in the note for staff to add.
 - An order note giving the Jetpack entry number. The entry is also tagged with the order number, so either one leads to the other.
