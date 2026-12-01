@@ -11,8 +11,14 @@ H,W=im.shape[:2]
 for L in C['labels']:
     m=np.zeros((H,W),np.uint8)
     if L['kind']=='none': continue
+    if L['kind']=='below':  # clear the label from y=top down to just inside its curved bottom border
+        c,_=detect_curve(im,L['guide'],L['xr'],sign=L.get('sign',1))
+        for x in range(L['xr'][0],L['xr'][1]):
+            m[L['top']:int(np.polyval(c,x))-L.get('gap',4),x]=255
+        im=cv2.inpaint(im,cv2.dilate(m,np.ones((3,3),np.uint8)),9,cv2.INPAINT_TELEA) if L.get('smooth') else inpaint(im,m); continue
     if L['kind']=='poly':
         cv2.fillPoly(m,[np.array(L['poly'])],255); m=cv2.dilate(m,np.ones((3,3),np.uint8))
+        if L.get('smooth'): im=cv2.inpaint(im,m,9,cv2.INPAINT_TELEA); continue
     elif L['kind']=='caps':
         c,_=detect_curve(im,L['guide'],L['xr']); m=text_mask(im,c,L['tx'],L['h'])
     else:

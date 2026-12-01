@@ -103,10 +103,10 @@ The shop has four products (checked 1 December 2026). Prices are per bottle; the
 
 | ID | Product | SKU | Price | Photo (media item) |
 |---|---|---|---|---|
-| 209 | Deep Sapphire Glass Bottle 330ml Still | OLV-DS-ST-330-GL-24 | £0.90 (was £1.00) | 247 |
+| 209 | Deep Sapphire Glass Bottle 330ml Still | OLV-DS-ST-330-GL-24 | £0.90 (was £1.00) | 250 |
 | 235 | Deep Sapphire Glass Bottle 750ml Still | OLV-DS-ST-750-GL-12 | £1.40 (was £1.50) | 248 |
-| 239 | Pure White Glass Bottle 330ml Still | OLV-PW-ST-330-GL-24 | £0.90 (was £1.00) | 249 |
-| 202 | Pure White Glass Bottle 750ml Still | OLV-PW-ST-750-GL-12 | £1.40 (was £1.50) | 201 |
+| 239 | Pure White Glass Bottle 330ml Still | OLV-PW-ST-330-GL-24 | £0.90 (was £1.00) | 254 |
+| 202 | Pure White Glass Bottle 750ml Still | OLV-PW-ST-750-GL-12 | £1.40 (was £1.50) | 251 |
 
 All four are published, in stock (100 each, stock managed) and can be added to the basket. SKUs follow `OLV-<colour>-<type>-<size>-<material>-<case>`: DS Deep Sapphire, PW Pure White, ST still, GL glass. Product 239 was `OLV-WT-…` until 1 December and was changed to `PW` to match 202.
 

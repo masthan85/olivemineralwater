@@ -3,7 +3,7 @@
  * Plugin Name:       OLIVE Site
  * Plugin URI:        https://github.com/masthan85/olivemineralwater
  * Description:       Layout fixes and redirects for the OLIVE Pure Mineral Water website.
- * Version:           1.2.9
+ * Version:           1.2.10
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            OLIVE Pure Mineral Water
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const OLIVE_SITE_VERSION = '1.2.9';
+const OLIVE_SITE_VERSION = '1.2.10';
 
 /**
  * Media item used for link previews when a page has no photo of its own: the
@@ -123,6 +123,28 @@ function olive_site_account_dashboard_links(): void {
 	echo '</ul>';
 }
 add_action( 'woocommerce_account_dashboard', 'olive_site_account_dashboard_links' );
+
+/**
+ * Sharp product photos. WooCommerce's shop grid uses a 300 x 300 copy of each
+ * photo, which the shop and Products pages stretch to about 430px wide, so the
+ * labels looked soft. Use a 900 x 900 copy (still cropped square), sharp at
+ * that width on high-density screens, and a 1200px-wide copy on product pages.
+ * Jetpack makes these copies on demand, so nothing needs regenerating.
+ *
+ * @param array $size Width, height and crop.
+ */
+function olive_site_shop_thumbnail_size( array $size ): array {
+	return array( 'width' => 900, 'height' => 900, 'crop' => 1 );
+}
+add_filter( 'woocommerce_get_image_size_thumbnail', 'olive_site_shop_thumbnail_size' );
+
+/**
+ * @param array $size Width, height and crop.
+ */
+function olive_site_product_image_size( array $size ): array {
+	return array( 'width' => 1200, 'height' => 0, 'crop' => 0 );
+}
+add_filter( 'woocommerce_get_image_size_single', 'olive_site_product_image_size' );
 
 /**
  * Quantity on the shop: each product's "Add to basket" button becomes a small

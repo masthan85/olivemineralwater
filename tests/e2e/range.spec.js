@@ -96,3 +96,14 @@ test('every bottle card shows both sizes, then the description, then the link', 
   );
   expect(Math.max(...bottoms) - Math.min(...bottoms), 'request links line up').toBeLessThanOrEqual(2);
 });
+
+test('the shop shows sharp product photos', async ({ page }) => {
+  // WooCommerce's default 300 x 300 copies looked soft stretched across a shop card.
+  await page.goto('/shop/');
+  const sources = await page.locator('main img[class*="woocommerce_thumbnail"]').evaluateAll(
+    (imgs) => imgs.map((img) => img.currentSrc || img.src),
+  );
+  expect(sources.length, 'product photos on the shop').toBeGreaterThan(0);
+  const small = sources.filter((src) => /resize=(1|2|3)\d{2}%2C/.test(src) && !/zoom=/.test(src));
+  expect(small, 'photos smaller than 400px').toEqual([]);
+});
