@@ -12,8 +12,10 @@ The bottle photos on the site are edited copies of the client's originals. The o
 | 193 | `olive-deep-sapphire-blue-750ml-hd2.jpg` | Deep Sapphire Blue cards, About page photo, product 68 | `olive-deep-sapphire-blue-750ml-v3.jpg` (155) |
 | 194 | `olive-emerald-green-750ml-hd2.jpg` | Emerald Green Spring cards and product 69 | `SD-Emerald-Green-Glass-Bottle-750ml-Label.jpg` (164) |
 | 195 | `olive-emerald-green-750ml-330ml-hd2.jpg` | Products page Range photo, link previews, product 70 | `SDEMER1.jpg` (161) |
-| 201 | `olive-pure-white-750ml-hd2.jpg` | Pure White cards and product 202 | `SD-White-Glass-Bottle-750ml-Label.jpg` (174) |
-| 247 | `olive-deep-sapphire-330ml-hd2.jpg` | Shop product 209 | `SD-Deep-Sapphire-Glass-Bottle-330ml-Label.jpg` (242) |
+| 201 | `olive-pure-white-750ml-hd2.jpg` | Pure White cards on Home and Products | `SD-White-Glass-Bottle-750ml-Label.jpg` (174) |
+| 250 | `olive-deep-sapphire-330ml-hd3.jpg` | Shop product 209 | `olive-deep-sapphire-750ml-hd2.jpg` (248), with "750ml" changed to "330ml" |
+| 251 | `olive-pure-white-750ml-hd3.jpg` | Shop product 202 | `olive-pure-white-750ml-hd2.jpg` (201), with a "750ml" line added to both labels |
+| 247 (not used) | `olive-deep-sapphire-330ml-hd2.jpg` | Replaced by 250 | `SD-Deep-Sapphire-Glass-Bottle-330ml-Label.jpg` (242) |
 | 248 | `olive-deep-sapphire-750ml-hd2.jpg` | Shop product 235 | `SD-Deep-Sapphire-Glass-Bottle-750ml-Label-1.jpg` (244) |
 | 249 | `olive-pure-white-330ml-hd2.jpg` | Shop product 239 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245) |
 
@@ -27,6 +29,8 @@ What the `-hd2` photos have:
 The lettering and flag are drawn after the upscale, at full resolution, so they are as sharp as the type on a printed label.
 
 The three shop photos added on 1 December 2026 came from newer client renders that already carry "Product of United Kingdom". On the Pure White 330ml photo that lettering is clean, with a proper flag, so it was kept and only the olive sprig removed. On the Deep Sapphire 330ml photo the flags were smudged, so the lettering was removed and redrawn; the Deep Sapphire 750ml photo had none on its big label and a straight blue banner on the bottle, so both now have the curved lettering and flag.
+
+On 1 December 2026 the client asked for each colour's two shop photos to match, differing only in the size. The Deep Sapphire 330ml photo is now the 750ml lake scene with "750ml" on the big label replaced by "330ml", taken from the client's own 330ml render so it is in the label's typeface (`hd/swap330.py`). The Pure White 750ml photo now has a "750ml" line under "Natural Mineral Water" on both labels, as the 330ml photo has "330ml" (`hd/ml.py`). Both scenes show the client's 750ml bottle; the client has no 330ml render in the lake scene.
 
 Known limits: the small-bottle labels in the client's renders have some garbled small print (for example "300% NAYUMAL" instead of "100% NATURAL"). That is in the originals and was not changed.
 

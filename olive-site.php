@@ -125,6 +125,28 @@ function olive_site_account_dashboard_links(): void {
 add_action( 'woocommerce_account_dashboard', 'olive_site_account_dashboard_links' );
 
 /**
+ * Sharp product photos. WooCommerce's shop grid uses a 300 x 300 copy of each
+ * photo, which the shop and Products pages stretch to about 430px wide, so the
+ * labels looked soft. Use a 900 x 900 copy (still cropped square), sharp at
+ * that width on high-density screens, and a 1200px-wide copy on product pages.
+ * Jetpack makes these copies on demand, so nothing needs regenerating.
+ *
+ * @param array $size Width, height and crop.
+ */
+function olive_site_shop_thumbnail_size( array $size ): array {
+	return array( 'width' => 900, 'height' => 900, 'crop' => 1 );
+}
+add_filter( 'woocommerce_get_image_size_thumbnail', 'olive_site_shop_thumbnail_size' );
+
+/**
+ * @param array $size Width, height and crop.
+ */
+function olive_site_product_image_size( array $size ): array {
+	return array( 'width' => 1200, 'height' => 0, 'crop' => 0 );
+}
+add_filter( 'woocommerce_get_image_size_single', 'olive_site_product_image_size' );
+
+/**
  * Quantity on the shop: each product's "Add to basket" button becomes a small
  * form with a quantity box (with - and + buttons), so customers choose how many
  * before adding them, without opening the product page.
