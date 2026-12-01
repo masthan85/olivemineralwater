@@ -110,6 +110,8 @@ The shop has four products (checked 1 December 2026). Prices are per bottle; the
 
 All four are published, in stock (100 each, stock managed) and can be added to the basket. SKUs follow `OLV-<colour>-<type>-<size>-<material>-<case>`: DS Deep Sapphire, PW Pure White, ST still, GL glass. Product 239 was `OLV-WT-…` until 1 December and was changed to `PW` to match 202.
 
+Each product is in four categories: its size (330ml or 750ml), Glass Bottles, its colour (Deep Sapphire Blue or Pure White) and Still Water. A new product should get the same four. The categories 500ml, 1Litre, 1.5Litre, PET Plastic Bottles, Sparkling Water and Signature Glass are empty.
+
 The earlier draft products 66 to 70 (Classic Olive Green, Forest Reserve, Deep Sapphire Blue and Emerald Green Spring) are no longer on the site; 205 and 208 (Classic Olive Green) are in the bin. Products 71 and 72 (the old 500ml and 1 litre bottles) are in the bin.
 
 The WordPress.com connector cannot set prices, stock, currency, tax, delivery or payments. Those are set in wp-admin under **WooCommerce → Settings** and on each product.
