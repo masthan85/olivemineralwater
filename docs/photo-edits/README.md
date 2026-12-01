@@ -13,6 +13,9 @@ The bottle photos on the site are edited copies of the client's originals. The o
 | 194 | `olive-emerald-green-750ml-hd2.jpg` | Emerald Green Spring cards and product 69 | `SD-Emerald-Green-Glass-Bottle-750ml-Label.jpg` (164) |
 | 195 | `olive-emerald-green-750ml-330ml-hd2.jpg` | Products page Range photo, link previews, product 70 | `SDEMER1.jpg` (161) |
 | 201 | `olive-pure-white-750ml-hd2.jpg` | Pure White cards and product 202 | `SD-White-Glass-Bottle-750ml-Label.jpg` (174) |
+| SAPPHIRE330_ID | `olive-deep-sapphire-330ml-hd2.jpg` | Shop product 209 | `SD-Deep-Sapphire-Glass-Bottle-330ml-Label.jpg` (242) |
+| SAPPHIRE750_ID | `olive-deep-sapphire-750ml-hd2.jpg` | Shop product 235 | `SD-Deep-Sapphire-Glass-Bottle-750ml-Label-1.jpg` (244) |
+| WHITE330_ID | `olive-pure-white-330ml-hd2.jpg` | Shop product 239 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245) |
 
 What the `-hd2` photos have:
 
@@ -22,6 +25,8 @@ What the `-hd2` photos have:
 - **No olive sprig** on the rock in front of the bottles, and no "Design Concepts" plaque.
 
 The lettering and flag are drawn after the upscale, at full resolution, so they are as sharp as the type on a printed label.
+
+The three shop photos added on 1 December 2026 came from newer client renders that already carry "Product of United Kingdom". On the Pure White 330ml photo that lettering is clean, with a proper flag, so it was kept and only the olive sprig removed. On the Deep Sapphire 330ml photo the flags were smudged, so the lettering was removed and redrawn; the Deep Sapphire 750ml photo had none on its big label and a straight blue banner on the bottle, so both now have the curved lettering and flag.
 
 Known limits: the small-bottle labels in the client's renders have some garbled small print (for example "300% NAYUMAL" instead of "100% NATURAL"). That is in the originals and was not changed.
 
@@ -47,6 +52,6 @@ python3 upscale.py work/classic_s1.png work/classic_x4.png   # 4x Real-ESRGAN up
 python3 render.py classic        # curved lettering and flag at 2.5x the source size
 ```
 
-`cfg.py` has one entry per photo: the source file, where each label's bottom border runs (three rough points; the script fits the exact curve), the blue banner boxes, and the outlines of the olive sprigs and the plaque. Per label, `w` sets the lettering's width as a share of the border span (0.58 on the big labels, 0.74 on the bottles), and `xc` and `lift` move it sideways and up where a label needs it, as on the big label of the 750ml/330ml photo, whose divider lines run lower. A new photo needs its own entry.
+`cfg.py` has one entry per photo: the source file, where each label's bottom border runs (three rough points; the script fits the exact curve), the blue banner boxes, and the outlines of the olive sprigs and the plaque. Per label, `w` sets the lettering's width as a share of the border span (0.58 on the big labels, 0.74 on the bottles), `kind` says what to remove first (`caps` for old capitals lettering, `banner` for a blue banner, `poly` for lettering inside an outline, `none` where the label is blank), and `xc` and `lift` move it sideways and up where a label needs it, as on the big label of the 750ml/330ml photo, whose divider lines run lower. A new photo needs its own entry.
 
 `replace-uk-banner.ps1` is the earlier Windows PowerShell script that made the `-v3` photos. It is kept for reference.
