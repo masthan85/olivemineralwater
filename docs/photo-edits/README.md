@@ -17,7 +17,8 @@ The bottle photos on the site are edited copies of the client's originals. The o
 | 251 | `olive-pure-white-750ml-hd3.jpg` | Shop product 202 | `olive-pure-white-750ml-hd2.jpg` (201), with a "750ml" line added to both labels |
 | 247 (not used) | `olive-deep-sapphire-330ml-hd2.jpg` | Replaced by 250 | `SD-Deep-Sapphire-Glass-Bottle-330ml-Label.jpg` (242) |
 | 248 | `olive-deep-sapphire-750ml-hd2.jpg` | Shop product 235 | `SD-Deep-Sapphire-Glass-Bottle-750ml-Label-1.jpg` (244) |
-| 249 | `olive-pure-white-330ml-hd2.jpg` | Shop product 239 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245) |
+| 252 | `olive-pure-white-330ml-hd3.jpg` | Shop product 239 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245), with the client's large lettering replaced to match the 750ml photo |
+| 249 (not used) | `olive-pure-white-330ml-hd2.jpg` | Replaced by 252 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245) |
 
 What the `-hd2` photos have:
 
@@ -30,7 +31,7 @@ The lettering and flag are drawn after the upscale, at full resolution, so they 
 
 The three shop photos added on 1 December 2026 came from newer client renders that already carry "Product of United Kingdom". On the Pure White 330ml photo that lettering is clean, with a proper flag, so it was kept and only the olive sprig removed. On the Deep Sapphire 330ml photo the flags were smudged, so the lettering was removed and redrawn; the Deep Sapphire 750ml photo had none on its big label and a straight blue banner on the bottle, so both now have the curved lettering and flag.
 
-On 1 December 2026 the client asked for each colour's two shop photos to match, differing only in the size. The Deep Sapphire 330ml photo is now the 750ml lake scene with "750ml" on the big label replaced by "330ml", taken from the client's own 330ml render so it is in the label's typeface (`hd/swap330.py`). The Pure White 750ml photo now has a "750ml" line under "Natural Mineral Water" on both labels, as the 330ml photo has "330ml" (`hd/ml.py`). Both scenes show the client's 750ml bottle; the client has no 330ml render in the lake scene.
+On 1 December 2026 the client asked for each colour's two shop photos to match, differing only in the size. The Deep Sapphire 330ml photo is now the 750ml lake scene with "750ml" on the big label replaced by "330ml", taken from the client's own 330ml render so it is in the label's typeface (`hd/swap330.py`). The Pure White 330ml photo's large "330ml" and "Product of United Kingdom" lettering was then replaced with the same smaller curved lettering and size line as the 750ml photo (`white330b` in `cfg.py`). The Pure White 750ml photo now has a "750ml" line under "Natural Mineral Water" on both labels, as the 330ml photo has "330ml" (`hd/ml.py`). Both scenes show the client's 750ml bottle; the client has no 330ml render in the lake scene.
 
 Known limits: the small-bottle labels in the client's renders have some garbled small print (for example "300% NAYUMAL" instead of "100% NATURAL"). That is in the originals and was not changed.
 
@@ -56,6 +57,6 @@ python3 upscale.py work/classic_s1.png work/classic_x4.png   # 4x Real-ESRGAN up
 python3 render.py classic        # curved lettering and flag at 2.5x the source size
 ```
 
-`cfg.py` has one entry per photo: the source file, where each label's bottom border runs (three rough points; the script fits the exact curve), the blue banner boxes, and the outlines of the olive sprigs and the plaque. Per label, `w` sets the lettering's width as a share of the border span (0.58 on the big labels, 0.74 on the bottles), `kind` says what to remove first (`caps` for old capitals lettering, `banner` for a blue banner, `poly` for lettering inside an outline, `none` where the label is blank), and `xc` and `lift` move it sideways and up where a label needs it, as on the big label of the 750ml/330ml photo, whose divider lines run lower. A new photo needs its own entry.
+`cfg.py` has one entry per photo: the source file, where each label's bottom border runs (three rough points; the script fits the exact curve), the blue banner boxes, and the outlines of the olive sprigs and the plaque. Per label, `w` sets the lettering's width as a share of the border span (0.58 on the big labels, 0.74 on the bottles), `kind` says what to remove first (`caps` for old capitals lettering, `banner` for a blue banner, `poly` for lettering inside an outline, `below` for everything from `top` down to the border, `none` where the label is blank; `smooth` fills plain areas with a simple blend instead of LaMa, which can invent letter-like marks), and `xc` and `lift` move it sideways and up where a label needs it, as on the big label of the 750ml/330ml photo, whose divider lines run lower. A new photo needs its own entry.
 
 `replace-uk-banner.ps1` is the earlier Windows PowerShell script that made the `-v3` photos. It is kept for reference.
