@@ -3,7 +3,7 @@
  * Plugin Name:       OLIVE Site
  * Plugin URI:        https://github.com/masthan85/olivemineralwater
  * Description:       Layout fixes and redirects for the OLIVE Pure Mineral Water website.
- * Version:           1.2.8
+ * Version:           1.2.9
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            OLIVE Pure Mineral Water
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const OLIVE_SITE_VERSION = '1.2.8';
+const OLIVE_SITE_VERSION = '1.2.9';
 
 /**
  * Media item used for link previews when a page has no photo of its own: the
@@ -107,7 +107,7 @@ function olive_site_account_dashboard_links(): void {
 		array( 'orders', wc_get_account_endpoint_url( 'orders' ), 'Your orders', 'See what you have ordered and where it is.' ),
 		array( 'addresses', wc_get_account_endpoint_url( 'edit-address' ), 'Delivery address', 'Keep your delivery and billing details up to date.' ),
 		array( 'details', wc_get_account_endpoint_url( 'edit-account' ), 'Account details', 'Change your name, email address or password.' ),
-		array( 'order', home_url( '/order/' ), 'Place an order', 'Tell us what you need and when to deliver it.' ),
+		array( 'order', home_url( '/shop/' ), 'Shop and order', 'Choose your bottles and how many, then check out.' ),
 	);
 
 	echo '<ul class="olive-account-links">';
@@ -125,12 +125,74 @@ function olive_site_account_dashboard_links(): void {
 add_action( 'woocommerce_account_dashboard', 'olive_site_account_dashboard_links' );
 
 /**
- * "Browse products" and "Return to shop" go to the Products page.
+ * Quantity on the shop: each product's "Add to basket" button becomes a small
+ * form with a quantity box (with - and + buttons), so customers choose how many
+ * before adding them, without opening the product page.
  *
- * The products are drafts until the client publishes them, so WooCommerce's
- * own Shop page is empty. The Products page shows every bottle.
+ * The form posts to WooCommerce's own add-to-cart handler, so it works without
+ * JavaScript. Products that cannot be bought yet (no price, out of stock, or
+ * with options to choose) keep WooCommerce's usual button.
+ *
+ * @param string    $content Block HTML.
+ * @param array     $block   Parsed block.
+ * @param \WP_Block $instance Block instance, with the product ID in its context.
  */
-add_filter( 'woocommerce_return_to_shop_redirect', static fn(): string => home_url( '/products/' ) );
+function olive_site_shop_quantity( string $content, array $block, $instance = null ): string {
+	if ( is_admin() || ! function_exists( 'wc_get_product' ) ) {
+		return $content;
+	}
+
+	$product_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+	$product    = $product_id ? wc_get_product( $product_id ) : null;
+	if ( ! $product || ! $product->is_type( 'simple' ) || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		return $content;
+	}
+
+	$max   = $product->get_max_purchase_quantity();
+	$field = 'olive-qty-' . $product_id;
+	$name  = wp_strip_all_tags( $product->get_name() );
+
+	ob_start();
+	?>
+	<?php // No action: the form posts back to the page it is on, so customers stay on the shop. ?>
+	<form class="olive-add-to-basket" method="post" enctype="multipart/form-data">
+		<label class="screen-reader-text" for="<?php echo esc_attr( $field ); ?>"><?php echo esc_html( 'Quantity of ' . $name ); ?></label>
+		<div class="olive-qty">
+			<button type="button" class="olive-qty__step" data-step="-1" aria-label="<?php echo esc_attr( 'One fewer ' . $name ); ?>" tabindex="-1">&minus;</button>
+			<input type="number" id="<?php echo esc_attr( $field ); ?>" name="quantity" value="1" min="1" step="1" inputmode="numeric"<?php echo $max > 0 ? ' max="' . esc_attr( (string) $max ) . '"' : ''; ?>>
+			<button type="button" class="olive-qty__step" data-step="1" aria-label="<?php echo esc_attr( 'One more ' . $name ); ?>" tabindex="-1">+</button>
+		</div>
+		<button type="submit" name="add-to-cart" value="<?php echo esc_attr( (string) $product_id ); ?>" class="button wp-element-button olive-add-to-basket__button">Add to basket</button>
+	</form>
+	<?php
+	return '<div class="wp-block-button wc-block-components-product-button olive-product-button">' . ob_get_clean() . '</div>';
+}
+add_filter( 'render_block_woocommerce/product-button', 'olive_site_shop_quantity', 10, 3 );
+
+/**
+ * The - and + buttons beside the shop's quantity boxes. Typing still works
+ * without this.
+ */
+function olive_site_shop_quantity_script(): void {
+	if ( is_admin() ) {
+		return;
+	}
+	?>
+	<script>
+	document.addEventListener('click', function (event) {
+		var button = event.target.closest('.olive-qty__step');
+		if (!button) { return; }
+		var input = button.parentNode.querySelector('input[type="number"]');
+		var next = (parseInt(input.value, 10) || 1) + parseInt(button.getAttribute('data-step'), 10);
+		var max = parseInt(input.getAttribute('max'), 10);
+		if (next < 1) { next = 1; }
+		if (max > 0 && next > max) { next = max; }
+		input.value = next;
+	});
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'olive_site_shop_quantity_script', 99 );
 
 /**
  * Where an old or duplicate address should send the visitor, or null to leave it alone.

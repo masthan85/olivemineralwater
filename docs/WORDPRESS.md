@@ -47,7 +47,8 @@ The bottle photos are edited copies of the client's originals. See [photo-edits/
 | Page | How it works |
 |---|---|
 | Home (15), Products (26), About (16), Delivery & Help (19) | Content pages. Home and Products show the five bottle cards. |
-| Order (21) | A Jetpack form. Each request is kept under **Jetpack → Forms** and emailed to `service@olivemineralwater.co.uk` (since plugin 1.2.1). Since plugin 1.2.0 it also becomes a WooCommerce order (see "Order requests" below). The page shows `service@olivemineralwater.co.uk` as the contact address. |
+| Shop (`/shop/`) | Where customers buy: each product has a quantity box (with - and + buttons, from `olive-site.php`) and Add to basket, then Basket and Checkout. **Order Now** in the header, the Home page buttons, the Products page's **Buy …** links and the My Account dashboard all lead here (since 30 November 2026). Only published products with a price appear. |
+| Order (21) | A Jetpack form for requests that don't fit the shop (trade, bulk or unusual orders); linked from the footer's **Order Form**. Each request is kept under **Jetpack → Forms** and emailed to `service@olivemineralwater.co.uk` (since plugin 1.2.1). Since plugin 1.2.0 it also becomes a WooCommerce order (see "Order requests" below). The page shows `service@olivemineralwater.co.uk` as the contact address. |
 | Trade Enquiry (28) | A Jetpack form. Requests are kept under **Jetpack → Forms** and emailed to `service@olivemineralwater.co.uk`. |
 | Track Order (27) | A Jetpack form asking for the order reference, postcode and email. The team replies by email; there is no automatic lookup. |
 | My Account (64, `/my-account/`) | WooCommerce's account page with Sign in and Create an account side by side. Signed in, it shows a profile and menu card (photo from the Gravatar Enhanced plugin, then Dashboard, Orders, Addresses, Account details and Log out) beside a content card; the dashboard adds quick links to orders, addresses, account details and the Order page. There is no Downloads tab. Styled in `assets/css/account.css`. The old `/account/` page redirects here. |
@@ -98,16 +99,20 @@ WooCommerce 11.3.1 and Nextend Social Login (free) are installed on the live sit
 
 **Payment plugins.** WooPayments and WooCommerce PayPal Payments are installed and active, as well as the Stripe Gateway. All three are kept for now (decided 24 November 2026). When payments are set up, turn on card payments in only one of them, so checkout doesn't offer card payment twice.
 
-| ID | Product | Photo (media item) | Status |
-|---|---|---|---|
-| 66 | Classic Olive Green (750ml) | 191 | Draft, no price |
-| 67 | Dark Green - Forest Reserve (750ml) | 192 | Draft, no price |
-| 68 | Deep Sapphire Blue (750ml) | 193 | Draft, no price |
-| 69 | Emerald Green Spring (750ml) | 194 | Draft, no price |
-| 70 | Emerald Green Spring (330ml) | 195 | Draft, no price |
-| 202 | Pure White (750ml) | 201 | Draft, no price |
+The shop has four products (checked 1 December 2026). Prices are per bottle; the SKU's last number is the case size.
 
-Products 71 and 72 (the old 500ml and 1 litre bottles) are in the bin.
+| ID | Product | SKU | Price | Photo (media item) |
+|---|---|---|---|---|
+| 209 | Deep Sapphire Glass Bottle 330ml Still | OLV-DS-ST-330-GL-24 | £0.90 (was £1.00) | 247 |
+| 235 | Deep Sapphire Glass Bottle 750ml Still | OLV-DS-ST-750-GL-12 | £1.40 (was £1.50) | 248 |
+| 239 | Pure White Glass Bottle 330ml Still | OLV-PW-ST-330-GL-24 | £0.90 (was £1.00) | 249 |
+| 202 | Pure White Glass Bottle 750ml Still | OLV-PW-ST-750-GL-12 | £1.40 (was £1.50) | 201 |
+
+All four are published, in stock (100 each, stock managed) and can be added to the basket. SKUs follow `OLV-<colour>-<type>-<size>-<material>-<case>`: DS Deep Sapphire, PW Pure White, ST still, GL glass. Product 239 was `OLV-WT-…` until 1 December and was changed to `PW` to match 202.
+
+Each product is in four categories: its size (330ml or 750ml), Glass Bottles, its colour (Deep Sapphire Blue or Pure White) and Still Water. A new product should get the same four. The categories 500ml, 1Litre, 1.5Litre, PET Plastic Bottles, Sparkling Water and Signature Glass are empty.
+
+The earlier draft products 66 to 70 (Classic Olive Green, Forest Reserve, Deep Sapphire Blue and Emerald Green Spring) are no longer on the site; 205 and 208 (Classic Olive Green) are in the bin. Products 71 and 72 (the old 500ml and 1 litre bottles) are in the bin.
 
 The WordPress.com connector cannot set prices, stock, currency, tax, delivery or payments. Those are set in wp-admin under **WooCommerce → Settings** and on each product.
 

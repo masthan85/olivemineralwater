@@ -10,7 +10,10 @@ H,W=im.shape[:2]
 # 1. labels
 for L in C['labels']:
     m=np.zeros((H,W),np.uint8)
-    if L['kind']=='caps':
+    if L['kind']=='none': continue
+    if L['kind']=='poly':
+        cv2.fillPoly(m,[np.array(L['poly'])],255); m=cv2.dilate(m,np.ones((3,3),np.uint8))
+    elif L['kind']=='caps':
         c,_=detect_curve(im,L['guide'],L['xr']); m=text_mask(im,c,L['tx'],L['h'])
     else:
         x0,y0,x1,y1=L['banner']; m[y0:y1,x0:x1]=255

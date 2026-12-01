@@ -201,3 +201,92 @@ body.woocommerce-page {
   .woocommerce-page .wp-site-blocks > .entry-content { padding-block: 48px 80px; }
   .woocommerce-page ul.wc-block-product-template { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px; }
 }
+
+/* Quantity and Add to basket on the shop (built in olive-site.php) */
+.olive-product-button {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+.olive-add-to-basket {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.olive-qty {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 100%;
+  height: 44px;
+  border: 1px solid var(--olive-field-border);
+  border-radius: 100px;
+  background: #fff;
+  overflow: hidden;
+}
+.olive-qty__step {
+  flex: 0 0 44px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--olive-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.olive-qty__step:hover {
+  background: var(--olive-sand) !important;
+}
+.olive-qty input[type="number"] {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--olive-ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.olive-qty input[type="number"]::-webkit-inner-spin-button,
+.olive-qty input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.olive-qty input[type="number"]:focus {
+  outline: 2px solid var(--olive-gold);
+  outline-offset: -2px;
+}
+.olive-add-to-basket__button {
+  flex: 1 1 100%;
+  min-height: 44px;
+  margin: 0 !important;
+  border-radius: 100px !important;
+  background: var(--olive-green) !important;
+  color: #fff !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+.olive-add-to-basket__button:hover {
+  background: var(--olive-green-hover) !important;
+}
+@media (min-width: 600px) {
+  .olive-qty {
+    flex: 0 0 128px;
+  }
+  .olive-add-to-basket__button {
+    flex: 1 1 0;
+  }
+}
