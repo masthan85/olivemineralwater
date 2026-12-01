@@ -99,16 +99,18 @@ WooCommerce 11.3.1 and Nextend Social Login (free) are installed on the live sit
 
 **Payment plugins.** WooPayments and WooCommerce PayPal Payments are installed and active, as well as the Stripe Gateway. All three are kept for now (decided 24 November 2026). When payments are set up, turn on card payments in only one of them, so checkout doesn't offer card payment twice.
 
-| ID | Product | Photo (media item) | Status |
-|---|---|---|---|
-| 66 | Classic Olive Green (750ml) | 191 | Draft, no price |
-| 67 | Dark Green - Forest Reserve (750ml) | 192 | Draft, no price |
-| 68 | Deep Sapphire Blue (750ml) | 193 | Draft, no price |
-| 69 | Emerald Green Spring (750ml) | 194 | Draft, no price |
-| 70 | Emerald Green Spring (330ml) | 195 | Draft, no price |
-| 202 | Pure White (750ml) | 201 | Draft, no price |
+The shop has four products (checked 1 December 2026). Prices are per bottle; the SKU's last number is the case size.
 
-Products 71 and 72 (the old 500ml and 1 litre bottles) are in the bin.
+| ID | Product | SKU | Price | Photo (media item) |
+|---|---|---|---|---|
+| 209 | Deep Sapphire Glass Bottle 330ml Still | OLV-DS-ST-330-GL-24 | £0.90 (was £1.00) | 247 |
+| 235 | Deep Sapphire Glass Bottle 750ml Still | OLV-DS-ST-750-GL-12 | £1.40 (was £1.50) | 248 |
+| 239 | Pure White Glass Bottle 330ml Still | OLV-PW-ST-330-GL-24 | £0.90 (was £1.00) | 249 |
+| 202 | Pure White Glass Bottle 750ml Still | OLV-PW-ST-750-GL-12 | £1.40 (was £1.50) | 201 |
+
+All four are published, in stock (100 each, stock managed) and can be added to the basket. SKUs follow `OLV-<colour>-<type>-<size>-<material>-<case>`: DS Deep Sapphire, PW Pure White, ST still, GL glass. Product 239 was `OLV-WT-…` until 1 December and was changed to `PW` to match 202.
+
+The earlier draft products 66 to 70 (Classic Olive Green, Forest Reserve, Deep Sapphire Blue and Emerald Green Spring) are no longer on the site; 205 and 208 (Classic Olive Green) are in the bin. Products 71 and 72 (the old 500ml and 1 litre bottles) are in the bin.
 
 The WordPress.com connector cannot set prices, stock, currency, tax, delivery or payments. Those are set in wp-admin under **WooCommerce → Settings** and on each product.
 
