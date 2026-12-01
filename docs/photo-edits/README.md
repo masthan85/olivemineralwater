@@ -13,9 +13,9 @@ The bottle photos on the site are edited copies of the client's originals. The o
 | 194 | `olive-emerald-green-750ml-hd2.jpg` | Emerald Green Spring cards and product 69 | `SD-Emerald-Green-Glass-Bottle-750ml-Label.jpg` (164) |
 | 195 | `olive-emerald-green-750ml-330ml-hd2.jpg` | Products page Range photo, link previews, product 70 | `SDEMER1.jpg` (161) |
 | 201 | `olive-pure-white-750ml-hd2.jpg` | Pure White cards and product 202 | `SD-White-Glass-Bottle-750ml-Label.jpg` (174) |
-| SAPPHIRE330_ID | `olive-deep-sapphire-330ml-hd2.jpg` | Shop product 209 | `SD-Deep-Sapphire-Glass-Bottle-330ml-Label.jpg` (242) |
-| SAPPHIRE750_ID | `olive-deep-sapphire-750ml-hd2.jpg` | Shop product 235 | `SD-Deep-Sapphire-Glass-Bottle-750ml-Label-1.jpg` (244) |
-| WHITE330_ID | `olive-pure-white-330ml-hd2.jpg` | Shop product 239 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245) |
+| 247 | `olive-deep-sapphire-330ml-hd2.jpg` | Shop product 209 | `SD-Deep-Sapphire-Glass-Bottle-330ml-Label.jpg` (242) |
+| 248 | `olive-deep-sapphire-750ml-hd2.jpg` | Shop product 235 | `SD-Deep-Sapphire-Glass-Bottle-750ml-Label-1.jpg` (244) |
+| 249 | `olive-pure-white-330ml-hd2.jpg` | Shop product 239 | `SD-Pure-White-Glass-Bottle-330ml-Label.jpg` (245) |
 
 What the `-hd2` photos have:
 
